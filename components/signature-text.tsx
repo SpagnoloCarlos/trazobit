@@ -1,12 +1,18 @@
-"use client"
+"use client";
 
-import { useState, useEffect, useRef } from "react"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { useState, useEffect, useRef } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface SignatureTextProps {
-  onSignatureChange: (dataUrl: string | null) => void
+  onSignatureChange: (dataUrl: string | null) => void;
 }
 
 const FONTS = [
@@ -14,44 +20,52 @@ const FONTS = [
   { name: "Dancing Script", value: "'Dancing Script', cursive" },
   { name: "Great Vibes", value: "'Great Vibes', cursive" },
   { name: "Pacifico", value: "'Pacifico', cursive" },
-]
+];
+
+const COLORS = [
+  { name: "Negro", value: "#000000" },
+  { name: "Azul", value: "#0000FF" },
+  { name: "Rojo", value: "#FF0000" },
+  { name: "Verde", value: "#008000" },
+];
 
 export function SignatureText({ onSignatureChange }: SignatureTextProps) {
-  const [text, setText] = useState("")
-  const [font, setFont] = useState(FONTS[0].value)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [text, setText] = useState("");
+  const [font, setFont] = useState(FONTS[0].value);
+  const [color, setColor] = useState(COLORS[0].value);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     if (text.trim()) {
-      generateSignature()
+      generateSignature();
     } else {
-      onSignatureChange(null)
+      onSignatureChange(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, font])
+  }, [text, font, color]);
 
   const generateSignature = () => {
-    const canvas = canvasRef.current
-    if (!canvas || !text.trim()) return
+    const canvas = canvasRef.current;
+    if (!canvas || !text.trim()) return;
 
-    const ctx = canvas.getContext("2d")
-    if (!ctx) return
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Set font
-    ctx.font = `48px ${font}`
-    ctx.fillStyle = "#000000"
-    ctx.textAlign = "center"
-    ctx.textBaseline = "middle"
+    ctx.font = `48px ${font}`;
+    ctx.fillStyle = color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
     // Draw text
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2)
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
 
     // Export to data URL
-    onSignatureChange(canvas.toDataURL("image/png"))
-  }
+    onSignatureChange(canvas.toDataURL("image/png"));
+  };
 
   return (
     <div className="space-y-4">
@@ -81,11 +95,47 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
         </Select>
       </div>
 
+      <div className="space-y-2">
+        <Label>Color de firma</Label>
+        <div className="flex items-center gap-3">
+          {/* Presets */}
+          <div className="flex gap-2">
+            {COLORS.map((c) => (
+              <button
+                key={c.value}
+                onClick={() => setColor(c.value)}
+                className={`w-8 h-8 rounded-full border-2 transition-all ${
+                  color === c.value
+                    ? "border-primary ring-2 ring-primary/30 scale-110"
+                    : "border-transparent hover:scale-105"
+                }`}
+                style={{ backgroundColor: c.value }}
+                title={c.name}
+              />
+            ))}
+          </div>
+
+          <div className="w-px h-8 bg-border mx-2" />
+
+          {/* Custom Picker */}
+          <div className="flex items-center gap-2">
+            <Input
+              type="color"
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              className="w-10 h-10 p-1 cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+
       {/* Preview */}
       {text && (
         <div className="border-2 border-border rounded-lg bg-white p-6">
           <div className="flex items-center justify-center h-32">
-            <span style={{ fontFamily: font, fontSize: "48px" }}>{text}</span>
+            <span style={{ fontFamily: font, fontSize: "48px", color: color }}>
+              {text}
+            </span>
           </div>
         </div>
       )}
@@ -93,5 +143,5 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
       {/* Hidden canvas for export */}
       <canvas ref={canvasRef} width={600} height={200} className="hidden" />
     </div>
-  )
+  );
 }
