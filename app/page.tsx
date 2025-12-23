@@ -1,0 +1,80 @@
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { FileSignature, Upload, Edit, Download, History } from "lucide-react"
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+      <div className="container mx-auto px-4 py-16">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center mb-6">
+            <FileSignature className="h-16 w-16 text-primary" />
+          </div>
+          <h1 className="text-5xl font-bold mb-4 text-balance">Firma tus documentos PDF</h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
+            Sin registro, sin complicaciones. Sube tu PDF, agrega tu firma y descarga el documento firmado en segundos.
+          </p>
+        </div>
+
+        {/* CTA Buttons */}
+        <div className="flex justify-center gap-4 mb-20">
+          <Link href="/subir">
+            <Button size="lg" className="text-lg px-8 py-6">
+              Comenzar ahora
+              <Upload className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+          <Link href="/historial">
+            <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
+              Ver documentos
+              <History className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
+        </div>
+
+        {/* Features */}
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <Card>
+            <CardHeader>
+              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                <Upload className="h-6 w-6 text-primary" />
+              </div>
+              <CardTitle>1. Sube tu PDF</CardTitle>
+              <CardDescription>Selecciona el documento que necesitas firmar desde tu dispositivo</CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                <Edit className="h-6 w-6 text-primary" />
+              </div>
+              <CardTitle>2. Agrega tu firma</CardTitle>
+              <CardDescription>Dibuja, sube una imagen o escribe tu nombre para crear tu firma</CardDescription>
+            </CardHeader>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                <Download className="h-6 w-6 text-primary" />
+              </div>
+              <CardTitle>3. Descarga firmado</CardTitle>
+              <CardDescription>Obtén tu PDF firmado al instante, listo para usar</CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
+
+        {/* Privacy notice */}
+        <div className="text-center mt-16 text-sm text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-balance">
+            Todos los documentos se procesan localmente en tu navegador. No almacenamos ni compartimos tus archivos con
+            nadie. Tu privacidad es nuestra prioridad.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
