@@ -5,6 +5,8 @@ export interface SignatureField {
   y: number;
   width: number;
   height: number;
+  canvasWidth?: number;
+  canvasHeight?: number;
 }
 
 export interface SignatureData {

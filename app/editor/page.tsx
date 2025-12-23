@@ -51,15 +51,39 @@ export default function EditorPage() {
     return null;
   }
 
-  const handleAddField = () => {
+  /* Removed handleAddField - using handleCanvasClick instead */
+
+  const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Existing fields handle their own clicks with stopPropagation
+    // so we can safely handle any click that bubbles up to here
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Default size (Medium)
+    const width = 200;
+    const height = 80;
+
+    // Center field on click
+    let newX = x - width / 2;
+    let newY = y - height / 2;
+
+    // Constrain to bounds
+    newX = Math.max(0, Math.min(newX, rect.width - width));
+    newY = Math.max(0, Math.min(newY, rect.height - height));
+
     const newField: SignatureField = {
       id: `field-${Date.now()}`,
       page: currentPage,
-      x: 50,
-      y: 50,
-      width: 200,
-      height: 80,
+      x: newX,
+      y: newY,
+      width,
+      height,
+      canvasWidth: rect.width,
+      canvasHeight: rect.height,
     };
+
     addSignatureField(newField);
     setSelectedFieldId(newField.id);
   };
@@ -97,8 +121,8 @@ export default function EditorPage() {
         {session.signatureFields.length === 0 && (
           <Alert className="mb-6 max-w-3xl mx-auto">
             <AlertDescription>
-              Haz clic en "Agregar campo" para colocar áreas donde irá tu firma.
-              Puedes arrastrarlos y redimensionarlos.
+              Haz clic en cualquier parte del documento para agregar un campo de
+              firma. Luego podrás moverlo y redimensionarlo.
             </AlertDescription>
           </Alert>
         )}
@@ -108,8 +132,9 @@ export default function EditorPage() {
           <div className="space-y-4">
             <Card className="p-4">
               <div
-                className="relative bg-muted rounded-lg overflow-hidden"
+                className="relative bg-muted rounded-lg overflow-hidden cursor-crosshair"
                 ref={containerRef}
+                onClick={handleCanvasClick}
               >
                 <img
                   src={session.pageImages[currentPage] || "/placeholder.svg"}
@@ -130,7 +155,13 @@ export default function EditorPage() {
                   <SignatureFieldComponent
                     key={field.id}
                     {...field}
-                    onUpdate={updateSignatureField}
+                    onUpdate={(id, updates) => {
+                      updateSignatureField(id, {
+                        ...updates,
+                        canvasWidth: containerSize.width,
+                        canvasHeight: containerSize.height,
+                      });
+                    }}
                     onRemove={(id) => {
                       removeSignatureField(id);
                       if (selectedFieldId === id) setSelectedFieldId(null);
@@ -209,6 +240,8 @@ export default function EditorPage() {
                           onChange={(e) =>
                             updateSignatureField(selectedField.id, {
                               x: Number(e.target.value),
+                              canvasWidth: containerSize.width,
+                              canvasHeight: containerSize.height,
                             })
                           }
                         />
@@ -224,6 +257,8 @@ export default function EditorPage() {
                           onChange={(e) =>
                             updateSignatureField(selectedField.id, {
                               y: Number(e.target.value),
+                              canvasWidth: containerSize.width,
+                              canvasHeight: containerSize.height,
                             })
                           }
                         />
@@ -249,6 +284,8 @@ export default function EditorPage() {
                           onChange={(e) =>
                             updateSignatureField(selectedField.id, {
                               width: Number(e.target.value),
+                              canvasWidth: containerSize.width,
+                              canvasHeight: containerSize.height,
                             })
                           }
                         />
@@ -264,6 +301,8 @@ export default function EditorPage() {
                           onChange={(e) =>
                             updateSignatureField(selectedField.id, {
                               height: Number(e.target.value),
+                              canvasWidth: containerSize.width,
+                              canvasHeight: containerSize.height,
                             })
                           }
                         />
@@ -288,6 +327,8 @@ export default function EditorPage() {
                             updateSignatureField(selectedField.id, {
                               width: preset.width,
                               height: preset.height,
+                              canvasWidth: containerSize.width,
+                              canvasHeight: containerSize.height,
                             })
                           }
                         >
@@ -302,10 +343,9 @@ export default function EditorPage() {
                   <p className="text-sm text-muted-foreground mb-4">
                     Campos agregados: {session.signatureFields.length}
                   </p>
-                  <Button onClick={handleAddField} className="w-full mb-4">
-                    <Plus className="mr-2 h-4 w-4" />
-                    Agregar campo
-                  </Button>
+                  <div className="p-4 border border-dashed rounded-lg text-center text-sm text-muted-foreground mb-4 bg-muted/50">
+                    Haz clic en el documento para agregar una firma
+                  </div>
 
                   {session.signatureFields.length > 0 && (
                     <div className="space-y-2">
