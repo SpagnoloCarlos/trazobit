@@ -20,6 +20,7 @@ interface SignatureFieldProps {
   isSelected: boolean;
   containerWidth: number;
   containerHeight: number;
+  signatureData?: string;
 }
 
 export function SignatureField({
@@ -34,6 +35,7 @@ export function SignatureField({
   isSelected,
   containerWidth,
   containerHeight,
+  signatureData,
 }: SignatureFieldProps) {
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -134,9 +136,18 @@ export function SignatureField({
         <GripVertical className="h-4 w-4 text-primary" />
       </div>
 
-      {/* Label */}
-      <div className="absolute inset-0 flex items-center justify-center text-xs font-medium text-primary pointer-events-none">
-        Firma aquí
+      {/* Content */}
+      <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-2 pointer-events-none">
+        {signatureData ? (
+          <img
+            src={signatureData || "/placeholder.svg"}
+            alt="Firma"
+            className="w-full h-full object-contain select-none"
+            draggable={false}
+          />
+        ) : (
+          <span className="text-xs font-medium text-primary">Firma aquí</span>
+        )}
       </div>
 
       {/* Dimensions tooltip */}

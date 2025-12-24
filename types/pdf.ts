@@ -7,18 +7,21 @@ export interface SignatureField {
   height: number;
   canvasWidth?: number;
   canvasHeight?: number;
+  signatureData?: string; // base64 image
 }
 
 export interface SignatureData {
+  id: string;
   type: "draw" | "upload" | "text";
   data: string; // base64 image or text
+  timestamp: number;
 }
 
 export interface PDFSession {
   originalFile: File;
   pageImages: string[];
   signatureFields: SignatureField[];
-  signature?: SignatureData;
+  signatures: SignatureData[];
 }
 
 export const SIGNATURE_PRESETS = {

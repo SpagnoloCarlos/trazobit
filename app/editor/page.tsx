@@ -4,13 +4,19 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { ArrowLeft, Plus, ArrowRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Move,
+  Maximize2,
+  Trash2,
+  Plus,
+} from "lucide-react";
 import { usePDF } from "@/contexts/pdf-context";
 import { SignatureField as SignatureFieldComponent } from "@/components/signature-field";
 import { SignatureField, SIGNATURE_PRESETS } from "@/types/pdf";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Maximize2, Move, MousePointerClick } from "lucide-react";
 import Link from "next/link";
 
 export default function EditorPage() {
@@ -51,21 +57,26 @@ export default function EditorPage() {
     return null;
   }
 
-  /* Removed handleAddField - using handleCanvasClick instead */
+  const handleDragStart = (e: React.DragEvent, signatureId: string) => {
+    e.dataTransfer.setData("signatureId", signatureId);
+  };
 
-  const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Existing fields handle their own clicks with stopPropagation
-    // so we can safely handle any click that bubbles up to here
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const signatureId = e.dataTransfer.getData("signatureId");
+    const signature = session.signatures.find((s) => s.id === signatureId);
 
-    const rect = e.currentTarget.getBoundingClientRect();
+    if (!signature || !containerRef.current) return;
+
+    const rect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
     // Default size (Medium)
     const width = 200;
-    const height = 80;
+    const height = 100;
 
-    // Center field on click
+    // Center field on drop
     let newX = x - width / 2;
     let newY = y - height / 2;
 
@@ -82,17 +93,22 @@ export default function EditorPage() {
       height,
       canvasWidth: rect.width,
       canvasHeight: rect.height,
+      signatureData: signature.data,
     };
 
     addSignatureField(newField);
     setSelectedFieldId(newField.id);
   };
 
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+  };
+
   const handleContinue = () => {
     if (session.signatureFields.length === 0) {
       return;
     }
-    router.push("/firmar");
+    router.push("/resultado");
   };
 
   const fieldsOnCurrentPage = session.signatureFields.filter(
@@ -107,13 +123,13 @@ export default function EditorPage() {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <Link href="/subir">
+          <Link href="/firmar">
             <Button variant="ghost">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Volver
+              Volver a firmas
             </Button>
           </Link>
-          <h1 className="text-2xl font-bold">Coloca los campos de firma</h1>
+          <h1 className="text-2xl font-bold">Coloca tu firma</h1>
           <div className="w-24" />
         </div>
 
@@ -121,93 +137,16 @@ export default function EditorPage() {
         {session.signatureFields.length === 0 && (
           <Alert className="mb-6 max-w-3xl mx-auto">
             <AlertDescription>
-              Haz clic en cualquier parte del documento para agregar un campo de
-              firma. Luego podrás moverlo y redimensionarlo.
+              Arrastra una firma del panel lateral y suéltala en el documento
+              donde desees firmar.
             </AlertDescription>
           </Alert>
         )}
 
-        <div className="grid lg:grid-cols-[1fr,300px] gap-6">
-          {/* PDF Viewer */}
-          <div className="space-y-4">
-            <Card className="p-4">
-              <div
-                className="relative bg-muted rounded-lg overflow-hidden cursor-crosshair"
-                ref={containerRef}
-                onClick={handleCanvasClick}
-              >
-                <img
-                  src={session.pageImages[currentPage] || "/placeholder.svg"}
-                  alt={`Página ${currentPage + 1}`}
-                  className="w-full h-auto"
-                  onLoad={() => {
-                    if (containerRef.current) {
-                      setContainerSize({
-                        width: containerRef.current.offsetWidth,
-                        height: containerRef.current.offsetHeight,
-                      });
-                    }
-                  }}
-                />
-
-                {/* Signature fields */}
-                {fieldsOnCurrentPage.map((field) => (
-                  <SignatureFieldComponent
-                    key={field.id}
-                    {...field}
-                    onUpdate={(id, updates) => {
-                      updateSignatureField(id, {
-                        ...updates,
-                        canvasWidth: containerSize.width,
-                        canvasHeight: containerSize.height,
-                      });
-                    }}
-                    onRemove={(id) => {
-                      removeSignatureField(id);
-                      if (selectedFieldId === id) setSelectedFieldId(null);
-                    }}
-                    onSelect={setSelectedFieldId}
-                    isSelected={selectedFieldId === field.id}
-                    containerWidth={containerSize.width}
-                    containerHeight={containerSize.height}
-                  />
-                ))}
-              </div>
-            </Card>
-
-            {/* Page navigation */}
-            {session.pageImages.length > 1 && (
-              <div className="flex items-center justify-center gap-4">
-                <Button
-                  variant="outline"
-                  onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
-                  disabled={currentPage === 0}
-                >
-                  Anterior
-                </Button>
-                <span className="text-sm text-muted-foreground">
-                  Página {currentPage + 1} de {session.pageImages.length}
-                </span>
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    setCurrentPage((p) =>
-                      Math.min(session.pageImages.length - 1, p + 1)
-                    )
-                  }
-                  disabled={currentPage === session.pageImages.length - 1}
-                >
-                  Siguiente
-                </Button>
-              </div>
-            )}
-          </div>
-
+        <div className="flex items-start gap-6 relative">
           {/* Sidebar */}
-          <div className="space-y-4">
-            <Card className="p-6">
-              <h2 className="font-semibold mb-4">Campos de firma</h2>
-
+          <div className="w-[300px] shrink-0 sticky top-8 space-y-4">
+            <Card className="p-6 max-h-[calc(100vh-100px)] overflow-y-auto">
               {selectedField ? (
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
@@ -310,64 +249,62 @@ export default function EditorPage() {
                     </div>
                   </div>
 
-                  {/* Presets */}
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <MousePointerClick className="h-4 w-4" />
-                      <span>Tamaños rápidos</span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      {Object.values(SIGNATURE_PRESETS).map((preset) => (
-                        <Button
-                          key={preset.label}
-                          variant="outline"
-                          size="sm"
-                          className="text-xs px-2"
-                          onClick={() =>
-                            updateSignatureField(selectedField.id, {
-                              width: preset.width,
-                              height: preset.height,
-                              canvasWidth: containerSize.width,
-                              canvasHeight: containerSize.height,
-                            })
-                          }
-                        >
-                          {preset.label}
-                        </Button>
-                      ))}
-                    </div>
-                  </div>
+                  {/* Delete Button */}
+                  <Button
+                    variant="destructive"
+                    className="w-full mt-4"
+                    onClick={() => {
+                      removeSignatureField(selectedField.id);
+                      setSelectedFieldId(null);
+                    }}
+                  >
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    Eliminar
+                  </Button>
                 </div>
               ) : (
                 <>
+                  <h2 className="font-semibold mb-4">Mis Firmas</h2>
                   <p className="text-sm text-muted-foreground mb-4">
-                    Campos agregados: {session.signatureFields.length}
+                    Arrastra una firma al documento
                   </p>
-                  <div className="p-4 border border-dashed rounded-lg text-center text-sm text-muted-foreground mb-4 bg-muted/50">
-                    Haz clic en el documento para agregar una firma
+
+                  <div className="space-y-3">
+                    {session.signatures.map((sig, index) => (
+                      <div
+                        key={sig.id}
+                        draggable
+                        onDragStart={(e) => handleDragStart(e, sig.id)}
+                        className="border rounded-lg p-2 bg-card hover:border-primary cursor-move transition-colors flex flex-col gap-2"
+                      >
+                        <div className="bg-white rounded border border-dashed p-2 h-20 flex items-center justify-center">
+                          <img
+                            src={sig.data}
+                            alt="Firma"
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                        <div className="text-xs text-muted-foreground text-center">
+                          {sig.type === "draw" && "Dibujada"}
+                          {sig.type === "upload" && "Subida"}
+                          {sig.type === "text" && "Texto"}
+                        </div>
+                      </div>
+                    ))}
+
+                    {session.signatures.length === 0 && (
+                      <div className="text-center py-6 text-muted-foreground text-sm border-2 border-dashed rounded-lg">
+                        No hay firmas creadas
+                      </div>
+                    )}
                   </div>
 
-                  {session.signatureFields.length > 0 && (
-                    <div className="space-y-2">
-                      <div className="text-xs text-muted-foreground">
-                        {session.signatureFields.map((field, idx) => (
-                          <div
-                            key={field.id}
-                            className="py-2 px-3 rounded-md hover:bg-muted cursor-pointer flex items-center justify-between transition-colors"
-                            onClick={() => {
-                              setCurrentPage(field.page);
-                              setSelectedFieldId(field.id);
-                            }}
-                          >
-                            <span>
-                              Campo {idx + 1} - Pág {field.page + 1}
-                            </span>
-                            <ArrowRight className="h-3 w-3 opacity-50" />
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <Link href="/firmar" className="block mt-4">
+                    <Button variant="outline" className="w-full">
+                      <Plus className="mr-2 h-4 w-4" />
+                      Crear nueva firma
+                    </Button>
+                  </Link>
                 </>
               )}
             </Card>
@@ -378,9 +315,86 @@ export default function EditorPage() {
               className="w-full"
               size="lg"
             >
-              Continuar
+              Finalizar y Descargar
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
+          </div>
+
+          {/* PDF Viewer */}
+          <div className="flex-1 min-w-0 space-y-4">
+            <Card className="p-4 bg-muted/20">
+              <div
+                className="relative bg-muted rounded-lg shadow-sm w-fit mx-auto"
+                ref={containerRef}
+                onDrop={handleDrop}
+                onDragOver={handleDragOver}
+              >
+                <img
+                  src={session.pageImages[currentPage] || "/placeholder.svg"}
+                  alt={`Página ${currentPage + 1}`}
+                  className="max-w-full h-auto"
+                  style={{ maxHeight: "none" }} // Ensure image can grow within scroll area
+                  onLoad={() => {
+                    if (containerRef.current) {
+                      setContainerSize({
+                        width: containerRef.current.offsetWidth,
+                        height: containerRef.current.offsetHeight,
+                      });
+                    }
+                  }}
+                />
+
+                {/* Signature fields */}
+                {fieldsOnCurrentPage.map((field) => (
+                  <SignatureFieldComponent
+                    key={field.id}
+                    {...field}
+                    onUpdate={(id, updates) => {
+                      updateSignatureField(id, {
+                        ...updates,
+                        canvasWidth: containerSize.width,
+                        canvasHeight: containerSize.height,
+                      });
+                    }}
+                    onRemove={(id) => {
+                      removeSignatureField(id);
+                      if (selectedFieldId === id) setSelectedFieldId(null);
+                    }}
+                    onSelect={setSelectedFieldId}
+                    isSelected={selectedFieldId === field.id}
+                    containerWidth={containerSize.width}
+                    containerHeight={containerSize.height}
+                  />
+                ))}
+              </div>
+            </Card>
+
+            {/* Page navigation */}
+            {session.pageImages.length > 1 && (
+              <div className="flex items-center justify-center gap-4 py-2">
+                <Button
+                  variant="outline"
+                  onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
+                  disabled={currentPage === 0}
+                >
+                  Anterior
+                </Button>
+                <span className="text-sm text-muted-foreground">
+                  Página {currentPage + 1} de {session.pageImages.length}
+                </span>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    setCurrentPage((p) =>
+                      Math.min(session.pageImages.length - 1, p + 1)
+                    )
+                  }
+                  disabled={currentPage === session.pageImages.length - 1}
+                >
+                  Siguiente
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>

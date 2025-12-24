@@ -1,54 +1,64 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { ArrowLeft, ArrowRight, Pen, Upload, Type } from "lucide-react"
-import { usePDF } from "@/contexts/pdf-context"
-import { SignatureCanvas } from "@/components/signature-canvas"
-import { SignatureUpload } from "@/components/signature-upload"
-import { SignatureText } from "@/components/signature-text"
-import Link from "next/link"
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ArrowLeft, ArrowRight, Pen, Upload, Type } from "lucide-react";
+import { usePDF } from "@/contexts/pdf-context";
+import { SignatureCanvas } from "@/components/signature-canvas";
+import { SignatureUpload } from "@/components/signature-upload";
+import { SignatureText } from "@/components/signature-text";
+import Link from "next/link";
 
 export default function FirmarPage() {
-  const router = useRouter()
-  const { session, setSignature } = usePDF()
-  const [signatureData, setSignatureData] = useState<string | null>(null)
-  const [signatureType, setSignatureType] = useState<"draw" | "upload" | "text">("draw")
+  const router = useRouter();
+  const { session, addSignature } = usePDF();
+  const [signatureData, setSignatureData] = useState<string | null>(null);
+  const [signatureType, setSignatureType] = useState<
+    "draw" | "upload" | "text"
+  >("draw");
 
   useEffect(() => {
-    if (!session?.originalFile || !session?.signatureFields?.length) {
-      router.push("/editor")
+    if (!session?.originalFile) {
+      router.push("/subir");
     }
-  }, [session, router])
+  }, [session, router]);
 
   if (!session?.originalFile) {
-    return null
+    return null;
   }
 
   const handleContinue = () => {
-    if (!signatureData) return
+    if (!signatureData) return;
 
-    setSignature({
+    addSignature({
+      id: crypto.randomUUID(),
       type: signatureType,
       data: signatureData,
-    })
+      timestamp: Date.now(),
+    });
 
-    router.push("/resultado")
-  }
+    router.push("/editor");
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <Link href="/editor">
+          <Link href="/subir">
             <Button variant="ghost">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Volver
+              Cambiar archivo
             </Button>
           </Link>
           <h1 className="text-2xl font-bold">Crea tu firma</h1>
@@ -58,15 +68,17 @@ export default function FirmarPage() {
         <div className="max-w-2xl mx-auto">
           <Card>
             <CardHeader>
-              <CardTitle>Firma el documento</CardTitle>
-              <CardDescription>Elige cómo quieres crear tu firma</CardDescription>
+              <CardTitle>Crea tu firma</CardTitle>
+              <CardDescription>
+                Esta firma estará disponible para usar en el documento
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <Tabs
                 defaultValue="draw"
                 onValueChange={(value) => {
-                  setSignatureType(value as "draw" | "upload" | "text")
-                  setSignatureData(null)
+                  setSignatureType(value as "draw" | "upload" | "text");
+                  setSignatureData(null);
                 }}
               >
                 <TabsList className="grid w-full grid-cols-3">
@@ -100,15 +112,23 @@ export default function FirmarPage() {
               {!signatureData && (
                 <Alert className="mt-6">
                   <AlertDescription>
-                    {signatureType === "draw" && "Dibuja tu firma en el área de arriba"}
-                    {signatureType === "upload" && "Sube una imagen de tu firma"}
-                    {signatureType === "text" && "Escribe tu nombre para generar una firma"}
+                    {signatureType === "draw" &&
+                      "Dibuja tu firma en el área de arriba"}
+                    {signatureType === "upload" &&
+                      "Sube una imagen de tu firma"}
+                    {signatureType === "text" &&
+                      "Escribe tu nombre para generar una firma"}
                   </AlertDescription>
                 </Alert>
               )}
 
-              <Button onClick={handleContinue} disabled={!signatureData} className="w-full mt-6" size="lg">
-                Generar PDF firmado
+              <Button
+                onClick={handleContinue}
+                disabled={!signatureData}
+                className="w-full mt-6"
+                size="lg"
+              >
+                Continuar al documento
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </CardContent>
@@ -116,5 +136,5 @@ export default function FirmarPage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
