@@ -10,6 +10,7 @@ import {
 import { Analytics } from "@vercel/analytics/next";
 import { PDFProvider } from "@/contexts/pdf-context";
 import "./globals.css";
+import { Footer } from "@/components/footer";
 
 const _geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -66,9 +67,12 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`font-sans antialiased ${_geist.variable} ${_geistMono.variable} ${dancingScript.variable} ${greatVibes.variable} ${pacifico.variable}`}
+        className={`font-sans antialiased ${_geist.variable} ${_geistMono.variable} ${dancingScript.variable} ${greatVibes.variable} ${pacifico.variable} min-h-screen flex flex-col`}
       >
-        <PDFProvider>{children}</PDFProvider>
+        <PDFProvider>
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </PDFProvider>
         <Analytics />
       </body>
     </html>
