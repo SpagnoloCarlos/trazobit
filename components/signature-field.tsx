@@ -1,9 +1,9 @@
 "use client";
 
-import type React from "react";
-import { useState, useRef, useEffect } from "react";
-import { X, GripVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { GripVertical, X } from "lucide-react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface SignatureFieldProps {
   id: string;
@@ -13,7 +13,7 @@ interface SignatureFieldProps {
   height: number;
   onUpdate: (
     id: string,
-    updates: { x?: number; y?: number; width?: number; height?: number }
+    updates: { x?: number; y?: number; width?: number; height?: number },
   ) => void;
   onRemove: (id: string) => void;
   onSelect: (id: string) => void;
@@ -86,18 +86,7 @@ export function SignatureField({
         document.removeEventListener("mouseup", handleMouseUp);
       };
     }
-  }, [
-    isDragging,
-    isResizing,
-    x,
-    y,
-    width,
-    height,
-    containerWidth,
-    containerHeight,
-    onUpdate,
-    id,
-  ]);
+  }, [isDragging, isResizing, x, y, width, height, containerWidth, containerHeight, onUpdate, id]);
 
   const handleDragStart = (e: React.MouseEvent) => {
     e.stopPropagation();

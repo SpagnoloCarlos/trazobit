@@ -1,32 +1,20 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { SignatureField as SignatureFieldComponent } from "@/components/signature-field";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Move,
-  Maximize2,
-  Trash2,
-  Plus,
-} from "lucide-react";
-import { usePDF } from "@/contexts/pdf-context";
-import { SignatureField as SignatureFieldComponent } from "@/components/signature-field";
-import { SignatureField, SIGNATURE_PRESETS } from "@/types/pdf";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { usePDF } from "@/contexts/pdf-context";
+import { SignatureField } from "@/types/pdf";
+import { ArrowLeft, ArrowRight, Maximize2, Move, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 export default function EditorPage() {
   const router = useRouter();
-  const {
-    session,
-    addSignatureField,
-    updateSignatureField,
-    removeSignatureField,
-  } = usePDF();
+  const { session, addSignatureField, updateSignatureField, removeSignatureField } = usePDF();
   const [currentPage, setCurrentPage] = useState(0);
   const [selectedFieldId, setSelectedFieldId] = useState<string | null>(null);
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
@@ -111,12 +99,8 @@ export default function EditorPage() {
     router.push("/resultado");
   };
 
-  const fieldsOnCurrentPage = session.signatureFields.filter(
-    (field) => field.page === currentPage
-  );
-  const selectedField = session.signatureFields.find(
-    (f) => f.id === selectedFieldId
-  );
+  const fieldsOnCurrentPage = session.signatureFields.filter((field) => field.page === currentPage);
+  const selectedField = session.signatureFields.find((f) => f.id === selectedFieldId);
 
   return (
     <div className="min-h-screen bg-background">
@@ -137,8 +121,7 @@ export default function EditorPage() {
         {session.signatureFields.length === 0 && (
           <Alert className="mb-6 max-w-3xl mx-auto">
             <AlertDescription>
-              Arrastra una firma del panel lateral y suéltala en el documento
-              donde desees firmar.
+              Arrastra una firma del panel lateral y suéltala en el documento donde desees firmar.
             </AlertDescription>
           </Alert>
         )}
@@ -385,9 +368,7 @@ export default function EditorPage() {
                 <Button
                   variant="outline"
                   onClick={() =>
-                    setCurrentPage((p) =>
-                      Math.min(session.pageImages.length - 1, p + 1)
-                    )
+                    setCurrentPage((p) => Math.min(session.pageImages.length - 1, p + 1))
                   }
                   disabled={currentPage === session.pageImages.length - 1}
                 >

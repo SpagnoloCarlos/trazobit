@@ -1,53 +1,53 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Download, Trash2, FileText, Home, Loader2 } from "lucide-react"
-import { getAllPDFs, deletePDF } from "@/lib/pdf-storage"
-import { createDownloadLink } from "@/lib/pdf-utils"
-import Link from "next/link"
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { deletePDF, getAllPDFs } from "@/lib/pdf-storage";
+import { createDownloadLink } from "@/lib/pdf-utils";
+import { Download, FileText, Home, Loader2, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 interface StoredPDF {
-  id: string
-  name: string
-  data: Blob
-  timestamp: number
+  id: string;
+  name: string;
+  data: Blob;
+  timestamp: number;
 }
 
 export default function HistorialPage() {
-  const [pdfs, setPdfs] = useState<StoredPDF[]>([])
-  const [loading, setLoading] = useState(true)
+  const [pdfs, setPdfs] = useState<StoredPDF[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadPDFs()
-  }, [])
+    loadPDFs();
+  }, []);
 
   const loadPDFs = async () => {
-    setLoading(true)
+    setLoading(true);
     try {
-      const storedPdfs = await getAllPDFs()
-      setPdfs(storedPdfs.sort((a, b) => b.timestamp - a.timestamp))
+      const storedPdfs = await getAllPDFs();
+      setPdfs(storedPdfs.sort((a, b) => b.timestamp - a.timestamp));
     } catch (error) {
-      console.error("[v0] Error loading PDFs:", error)
+      console.error("[v0] Error loading PDFs:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleDownload = (pdf: StoredPDF) => {
-    createDownloadLink(pdf.data, pdf.name)
-  }
+    createDownloadLink(pdf.data, pdf.name);
+  };
 
   const handleDelete = async (id: string) => {
     try {
-      await deletePDF(id)
-      setPdfs((prev) => prev.filter((p) => p.id !== id))
+      await deletePDF(id);
+      setPdfs((prev) => prev.filter((p) => p.id !== id));
     } catch (error) {
-      console.error("[v0] Error deleting PDF:", error)
+      console.error("[v0] Error deleting PDF:", error);
     }
-  }
+  };
 
   const formatDate = (timestamp: number) => {
     return new Date(timestamp).toLocaleDateString("es-ES", {
@@ -56,15 +56,15 @@ export default function HistorialPage() {
       day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-    })
-  }
+    });
+  };
 
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
-    )
+    );
   }
 
   return (
@@ -86,7 +86,8 @@ export default function HistorialPage() {
             <CardContent className="pt-6">
               <Alert>
                 <AlertDescription>
-                  No hay documentos guardados. Los PDFs firmados se guardan temporalmente en tu navegador.
+                  No hay documentos guardados. Los PDFs firmados se guardan temporalmente en tu
+                  navegador.
                 </AlertDescription>
               </Alert>
               <div className="flex justify-center mt-6">
@@ -99,8 +100,8 @@ export default function HistorialPage() {
         ) : (
           <>
             <p className="text-muted-foreground mb-6">
-              {pdfs.length} documento{pdfs.length !== 1 ? "s" : ""} guardado{pdfs.length !== 1 ? "s" : ""} temporalmente
-              en tu navegador
+              {pdfs.length} documento{pdfs.length !== 1 ? "s" : ""} guardado
+              {pdfs.length !== 1 ? "s" : ""} temporalmente en tu navegador
             </p>
 
             <div className="grid gap-4">
@@ -121,7 +122,11 @@ export default function HistorialPage() {
                         <Button size="sm" onClick={() => handleDownload(pdf)}>
                           <Download className="h-4 w-4" />
                         </Button>
-                        <Button size="sm" variant="destructive" onClick={() => handleDelete(pdf.id)}>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => handleDelete(pdf.id)}
+                        >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -134,5 +139,5 @@ export default function HistorialPage() {
         )}
       </div>
     </div>
-  )
+  );
 }

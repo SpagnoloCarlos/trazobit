@@ -2,21 +2,15 @@
 
 import type React from "react";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Upload, FileText, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePDF } from "@/contexts/pdf-context";
 import { renderPDFPages } from "@/lib/pdf-utils";
+import { ArrowLeft, FileText, Upload } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
@@ -102,9 +96,7 @@ export default function SubirPage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-2xl">Sube tu documento PDF</CardTitle>
-              <CardDescription>
-                Selecciona el archivo PDF que deseas firmar
-              </CardDescription>
+              <CardDescription>Selecciona el archivo PDF que deseas firmar</CardDescription>
             </CardHeader>
             <CardContent>
               <div
@@ -126,9 +118,7 @@ export default function SubirPage() {
                 ) : (
                   <>
                     <FileText className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-                    <p className="text-lg font-medium mb-2">
-                      Arrastra tu PDF aquí
-                    </p>
+                    <p className="text-lg font-medium mb-2">Arrastra tu PDF aquí</p>
                     <p className="text-sm text-muted-foreground mb-6">
                       o haz clic para seleccionar
                     </p>
@@ -148,9 +138,7 @@ export default function SubirPage() {
                         </span>
                       </Button>
                     </label>
-                    <p className="text-xs text-muted-foreground mt-4">
-                      Tamaño máximo: 10MB
-                    </p>
+                    <p className="text-xs text-muted-foreground mt-4">Tamaño máximo: 10MB</p>
                   </>
                 )}
               </div>

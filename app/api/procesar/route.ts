@@ -51,10 +51,7 @@ export async function POST(request: NextRequest) {
       }
 
       // Remove data URL prefix if present
-      const base64Data = signature.imageBase64.replace(
-        /^data:image\/\w+;base64,/,
-        ""
-      );
+      const base64Data = signature.imageBase64.replace(/^data:image\/\w+;base64,/, "");
       const imageBytes = Buffer.from(base64Data, "base64");
 
       // Embed the image
@@ -132,9 +129,6 @@ export async function POST(request: NextRequest) {
     });
   } catch (error) {
     console.error("[v0] Error processing PDF:", error);
-    return NextResponse.json(
-      { error: "Error al procesar el PDF" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Error al procesar el PDF" }, { status: 500 });
   }
 }

@@ -1,12 +1,7 @@
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { FileSignature, Upload, Edit, Download, History } from "lucide-react";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Download, Edit, FileSignature, History, Upload } from "lucide-react";
+import Link from "next/link";
 
 export default function HomePage() {
   return (
@@ -21,8 +16,7 @@ export default function HomePage() {
             Bienvenido a <span className="text-primary">Trazobit</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-            La forma más sencilla de firmar tus documentos PDF. Sin registro,
-            rápido y seguro.
+            La forma más sencilla de firmar tus documentos PDF. Sin registro, rápido y seguro.
           </p>
         </div>
 
@@ -55,8 +49,7 @@ export default function HomePage() {
               </div>
               <CardTitle>1. Sube tu PDF</CardTitle>
               <CardDescription>
-                Selecciona el documento que necesitas firmar desde tu
-                dispositivo
+                Selecciona el documento que necesitas firmar desde tu dispositivo
               </CardDescription>
             </CardHeader>
           </Card>
@@ -79,9 +72,7 @@ export default function HomePage() {
                 <Download className="h-6 w-6 text-primary" />
               </div>
               <CardTitle>3. Descarga firmado</CardTitle>
-              <CardDescription>
-                Obtén tu PDF firmado al instante, listo para usar
-              </CardDescription>
+              <CardDescription>Obtén tu PDF firmado al instante, listo para usar</CardDescription>
             </CardHeader>
           </Card>
         </div>
@@ -89,9 +80,8 @@ export default function HomePage() {
         {/* Privacy notice */}
         <div className="text-center mt-16 text-sm text-muted-foreground max-w-2xl mx-auto">
           <p className="text-balance">
-            Todos los documentos se procesan localmente en tu navegador. No
-            almacenamos ni compartimos tus archivos con nadie. Tu privacidad es
-            nuestra prioridad.
+            Todos los documentos se procesan localmente en tu navegador. No almacenamos ni
+            compartimos tus archivos con nadie. Tu privacidad es nuestra prioridad.
           </p>
         </div>
       </div>

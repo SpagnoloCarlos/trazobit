@@ -1,16 +1,10 @@
-import type React from "react";
-import type { Metadata } from "next";
-import {
-  Geist,
-  Geist_Mono,
-  Dancing_Script,
-  Great_Vibes,
-  Pacifico,
-} from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { PDFProvider } from "@/contexts/pdf-context";
-import "./globals.css";
 import { Footer } from "@/components/footer";
+import { PDFProvider } from "@/contexts/pdf-context";
+import { Analytics } from "@vercel/analytics/next";
+import type { Metadata } from "next";
+import { Dancing_Script, Geist, Geist_Mono, Great_Vibes, Pacifico } from "next/font/google";
+import type React from "react";
+import "./globals.css";
 
 import { Header } from "@/components/header";
 

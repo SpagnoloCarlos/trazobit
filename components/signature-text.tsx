@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -10,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useEffect, useRef, useState } from "react";
 
 interface SignatureTextProps {
   onSignatureChange: (dataUrl: string | null) => void;
@@ -59,9 +59,7 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
     if (font.startsWith("var(")) {
       const variableName = font.match(/var\(([^)]+)\)/)?.[1];
       if (variableName) {
-        fontFamily = getComputedStyle(document.body)
-          .getPropertyValue(variableName)
-          .trim();
+        fontFamily = getComputedStyle(document.body).getPropertyValue(variableName).trim();
       }
     }
 
@@ -144,9 +142,7 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
       {text && (
         <div className="border-2 border-border rounded-lg bg-white p-6">
           <div className="flex items-center justify-center h-32">
-            <span style={{ fontFamily: font, fontSize: "48px", color: color }}>
-              {text}
-            </span>
+            <span style={{ fontFamily: font, fontSize: "48px", color: color }}>{text}</span>
           </div>
         </div>
       )}

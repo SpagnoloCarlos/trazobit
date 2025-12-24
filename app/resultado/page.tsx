@@ -1,20 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Download, CheckCircle2, Home, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePDF } from "@/contexts/pdf-context";
-import { fileToBase64, createDownloadLink } from "@/lib/pdf-utils";
 import { savePDF } from "@/lib/pdf-storage";
+import { createDownloadLink, fileToBase64 } from "@/lib/pdf-utils";
+import { CheckCircle2, Download, Home, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function ResultadoPage() {
   const router = useRouter();
@@ -40,11 +34,7 @@ export default function ResultadoPage() {
   }, []);
 
   const generateSignedPDF = async () => {
-    if (
-      !session?.originalFile ||
-      !session?.signatures ||
-      !session?.signatureFields
-    ) {
+    if (!session?.originalFile || !session?.signatures || !session?.signatureFields) {
       return;
     }
 
@@ -63,11 +53,7 @@ export default function ResultadoPage() {
         imageBase64: field.signatureData || session.signatures[0]?.data,
       }));
 
-      console.log(
-        "[v0] Sending request to API with",
-        signatures.length,
-        "signatures"
-      );
+      console.log("[v0] Sending request to API with", signatures.length, "signatures");
 
       // Call API to generate signed PDF
       const response = await fetch("/api/procesar", {
@@ -104,10 +90,7 @@ export default function ResultadoPage() {
 
       // Save to IndexedDB
       try {
-        const filename = session.originalFile.name.replace(
-          ".pdf",
-          "_firmado.pdf"
-        );
+        const filename = session.originalFile.name.replace(".pdf", "_firmado.pdf");
         await savePDF(filename, blob);
         setSavedToStorage(true);
         console.log("[v0] PDF saved to IndexedDB");
@@ -117,9 +100,7 @@ export default function ResultadoPage() {
       }
     } catch (err) {
       console.error("[v0] Error generating signed PDF:", err);
-      setError(
-        err instanceof Error ? err.message : "Error al generar el PDF firmado"
-      );
+      setError(err instanceof Error ? err.message : "Error al generar el PDF firmado");
     } finally {
       setLoading(false);
     }
@@ -148,12 +129,8 @@ export default function ResultadoPage() {
             <div className="text-center space-y-4">
               <Loader2 className="h-16 w-16 animate-spin text-primary mx-auto" />
               <div>
-                <h2 className="text-xl font-semibold mb-2">
-                  Generando PDF firmado
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Por favor espera un momento...
-                </p>
+                <h2 className="text-xl font-semibold mb-2">Generando PDF firmado</h2>
+                <p className="text-sm text-muted-foreground">Por favor espera un momento...</p>
               </div>
             </div>
           </CardContent>
@@ -171,11 +148,7 @@ export default function ResultadoPage() {
               <AlertDescription>{error}</AlertDescription>
             </Alert>
             <div className="flex gap-4 mt-6">
-              <Button
-                variant="outline"
-                onClick={() => router.push("/firmar")}
-                className="flex-1"
-              >
+              <Button variant="outline" onClick={() => router.push("/firmar")} className="flex-1">
                 Reintentar
               </Button>
               <Button onClick={handleNewDocument} className="flex-1">
@@ -195,9 +168,7 @@ export default function ResultadoPage() {
           {/* Success message */}
           <div className="text-center mb-8">
             <CheckCircle2 className="h-16 w-16 text-green-500 mx-auto mb-4" />
-            <h1 className="text-3xl font-bold mb-2">
-              PDF firmado correctamente
-            </h1>
+            <h1 className="text-3xl font-bold mb-2">PDF firmado correctamente</h1>
             <p className="text-muted-foreground">
               Tu documento ha sido firmado y está listo para descargar
             </p>
@@ -213,11 +184,7 @@ export default function ResultadoPage() {
               <CardContent>
                 {signedPdfUrl && (
                   <div className="border rounded-lg overflow-hidden">
-                    <iframe
-                      src={signedPdfUrl}
-                      className="w-full h-96"
-                      title="PDF Firmado"
-                    />
+                    <iframe src={signedPdfUrl} className="w-full h-96" title="PDF Firmado" />
                   </div>
                 )}
               </CardContent>
@@ -228,9 +195,7 @@ export default function ResultadoPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Descargar documento</CardTitle>
-                  <CardDescription>
-                    Guarda el PDF firmado en tu dispositivo
-                  </CardDescription>
+                  <CardDescription>Guarda el PDF firmado en tu dispositivo</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button onClick={handleDownload} className="w-full" size="lg">
@@ -243,8 +208,8 @@ export default function ResultadoPage() {
               {savedToStorage && (
                 <Alert>
                   <AlertDescription>
-                    El PDF también se guardó temporalmente en tu navegador para
-                    que puedas descargarlo nuevamente si lo necesitas.
+                    El PDF también se guardó temporalmente en tu navegador para que puedas
+                    descargarlo nuevamente si lo necesitas.
                   </AlertDescription>
                 </Alert>
               )}
@@ -252,9 +217,7 @@ export default function ResultadoPage() {
               <Card>
                 <CardHeader>
                   <CardTitle>Firmar otro documento</CardTitle>
-                  <CardDescription>
-                    Comienza un nuevo proceso de firma
-                  </CardDescription>
+                  <CardDescription>Comienza un nuevo proceso de firma</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Button

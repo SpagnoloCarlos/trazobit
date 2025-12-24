@@ -1,31 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { ArrowLeft, ArrowRight, Pen, Upload, Type } from "lucide-react";
-import { usePDF } from "@/contexts/pdf-context";
 import { SignatureCanvas } from "@/components/signature-canvas";
-import { SignatureUpload } from "@/components/signature-upload";
 import { SignatureText } from "@/components/signature-text";
+import { SignatureUpload } from "@/components/signature-upload";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { usePDF } from "@/contexts/pdf-context";
+import { ArrowLeft, ArrowRight, Pen, Type, Upload } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function FirmarPage() {
   const router = useRouter();
   const { session, addSignature } = usePDF();
   const [signatureData, setSignatureData] = useState<string | null>(null);
-  const [signatureType, setSignatureType] = useState<
-    "draw" | "upload" | "text"
-  >("draw");
+  const [signatureType, setSignatureType] = useState<"draw" | "upload" | "text">("draw");
 
   useEffect(() => {
     if (!session?.originalFile) {
@@ -112,12 +104,9 @@ export default function FirmarPage() {
               {!signatureData && (
                 <Alert className="mt-6">
                   <AlertDescription>
-                    {signatureType === "draw" &&
-                      "Dibuja tu firma en el área de arriba"}
-                    {signatureType === "upload" &&
-                      "Sube una imagen de tu firma"}
-                    {signatureType === "text" &&
-                      "Escribe tu nombre para generar una firma"}
+                    {signatureType === "draw" && "Dibuja tu firma en el área de arriba"}
+                    {signatureType === "upload" && "Sube una imagen de tu firma"}
+                    {signatureType === "text" && "Escribe tu nombre para generar una firma"}
                   </AlertDescription>
                 </Alert>
               )}
