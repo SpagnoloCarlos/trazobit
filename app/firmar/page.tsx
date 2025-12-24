@@ -54,7 +54,7 @@ export default function FirmarPage() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
           <Link href="/subir">
             <Button variant="ghost">
               <ArrowLeft className="mr-2 h-4 w-4" />

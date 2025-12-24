@@ -122,7 +122,7 @@ export default function EditorPage() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8">
           <Link href="/firmar">
             <Button variant="ghost">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -143,10 +143,10 @@ export default function EditorPage() {
           </Alert>
         )}
 
-        <div className="flex items-start gap-6 relative">
+        <div className="flex flex-col lg:flex-row items-start gap-6 relative">
           {/* Sidebar */}
-          <div className="w-[300px] shrink-0 sticky top-8 space-y-4">
-            <Card className="p-6 max-h-[calc(100vh-100px)] overflow-y-auto">
+          <div className="w-full lg:w-[300px] shrink-0 lg:sticky lg:top-8 space-y-4">
+            <Card className="p-4 lg:p-6  lg:max-h-[calc(100vh-100px)] overflow-y-auto">
               {selectedField ? (
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
@@ -312,7 +312,7 @@ export default function EditorPage() {
             <Button
               onClick={handleContinue}
               disabled={session.signatureFields.length === 0}
-              className="w-full"
+              className="hidden lg:flex w-full"
               size="lg"
             >
               Finalizar y Descargar
@@ -395,6 +395,16 @@ export default function EditorPage() {
                 </Button>
               </div>
             )}
+
+            <Button
+              onClick={handleContinue}
+              disabled={session.signatureFields.length === 0}
+              className="lg:hidden w-full"
+              size="lg"
+            >
+              Finalizar y Descargar
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </div>
         </div>
       </div>

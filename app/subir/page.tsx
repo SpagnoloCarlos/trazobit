@@ -108,7 +108,7 @@ export default function SubirPage() {
             </CardHeader>
             <CardContent>
               <div
-                className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
+                className={`border-2 border-dashed rounded-lg p-6 md:p-12 text-center transition-colors ${
                   dragActive
                     ? "border-primary bg-primary/5"
                     : "border-border hover:border-primary/50"
