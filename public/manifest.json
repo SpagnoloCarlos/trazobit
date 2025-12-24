@@ -1,0 +1,16 @@
+{
+  "name": "Trazobit - Firma Documentos PDF",
+  "short_name": "Trazobit",
+  "description": "Firma documentos PDF online de forma segura, rápida y sin registro.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
