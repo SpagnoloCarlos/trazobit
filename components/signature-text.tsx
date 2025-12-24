@@ -17,9 +17,9 @@ interface SignatureTextProps {
 
 const FONTS = [
   { name: "Cursive", value: "cursive" },
-  { name: "Dancing Script", value: "'Dancing Script', cursive" },
-  { name: "Great Vibes", value: "'Great Vibes', cursive" },
-  { name: "Pacifico", value: "'Pacifico', cursive" },
+  { name: "Dancing Script", value: "var(--font-dancing)" },
+  { name: "Great Vibes", value: "var(--font-great-vibes)" },
+  { name: "Pacifico", value: "var(--font-pacifico)" },
 ];
 
 const COLORS = [
@@ -54,8 +54,19 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
     // Clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // Resolve font family from CSS variable if needed
+    let fontFamily = font;
+    if (font.startsWith("var(")) {
+      const variableName = font.match(/var\(([^)]+)\)/)?.[1];
+      if (variableName) {
+        fontFamily = getComputedStyle(document.body)
+          .getPropertyValue(variableName)
+          .trim();
+      }
+    }
+
     // Set font
-    ctx.font = `48px ${font}`;
+    ctx.font = `48px ${fontFamily || "cursive"}`;
     ctx.fillStyle = color;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
