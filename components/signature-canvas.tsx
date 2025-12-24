@@ -100,6 +100,8 @@ export function SignatureCanvas({ onSignatureChange }: SignatureCanvasProps) {
           onTouchStart={startDrawing}
           onTouchMove={draw}
           onTouchEnd={stopDrawing}
+          role="img"
+          aria-label="Lienzo para dibujar firma manuscrita"
         />
       </div>
       <Button variant="outline" onClick={clearCanvas} className="w-full bg-transparent">

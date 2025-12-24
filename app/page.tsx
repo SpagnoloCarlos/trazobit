@@ -44,7 +44,10 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <Card>
             <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <div
+                className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4"
+                aria-hidden="true"
+              >
                 <Upload className="h-6 w-6 text-primary" />
               </div>
               <CardTitle>1. Sube tu PDF</CardTitle>
@@ -56,7 +59,10 @@ export default function HomePage() {
 
           <Card>
             <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <div
+                className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4"
+                aria-hidden="true"
+              >
                 <Edit className="h-6 w-6 text-primary" />
               </div>
               <CardTitle>2. Agrega tu firma</CardTitle>
@@ -68,7 +74,10 @@ export default function HomePage() {
 
           <Card>
             <CardHeader>
-              <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+              <div
+                className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4"
+                aria-hidden="true"
+              >
                 <Download className="h-6 w-6 text-primary" />
               </div>
               <CardTitle>3. Descarga firmado</CardTitle>
