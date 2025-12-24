@@ -4,6 +4,8 @@ import type React from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { svgToPng } from "@/lib/pdf-utils";
+import { sanitizeSvg, validateFileSignature } from "@/lib/security-utils";
 import { Upload, X } from "lucide-react";
 import { useState } from "react";
 
@@ -15,7 +17,7 @@ export function SignatureUpload({ onSignatureChange }: SignatureUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setError(null);
     const file = e.target.files?.[0];
 
@@ -33,13 +35,36 @@ export function SignatureUpload({ onSignatureChange }: SignatureUploadProps) {
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const dataUrl = event.target?.result as string;
-      setPreview(dataUrl);
-      onSignatureChange(dataUrl);
-    };
-    reader.readAsDataURL(file);
+    // Deep validation of file signature
+    const isValidImage = await validateFileSignature(file, "image");
+    if (!isValidImage) {
+      setError("El archivo no parece ser una imagen válida o está dañado");
+      return;
+    }
+
+    // Process file
+    if (file.type === "image/svg+xml") {
+      try {
+        const sanitizedSvg = await sanitizeSvg(file);
+
+        // Convert SVG to PNG for backend compatibility
+        const pngDataUrl = await svgToPng(sanitizedSvg);
+
+        setPreview(pngDataUrl);
+        onSignatureChange(pngDataUrl);
+      } catch (err) {
+        console.error("Error processing SVG:", err);
+        setError("Error al procesar el SVG");
+      }
+    } else {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const dataUrl = event.target?.result as string;
+        setPreview(dataUrl);
+        onSignatureChange(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleRemove = () => {

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePDF } from "@/contexts/pdf-context";
 import { renderPDFPages } from "@/lib/pdf-utils";
+import { validateFileSignature } from "@/lib/security-utils";
 import { ArrowLeft, FileText, Upload } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -32,6 +33,13 @@ export default function SubirPage() {
 
     if (file.size > MAX_FILE_SIZE) {
       setError("El archivo es demasiado grande. Máximo 10MB");
+      return;
+    }
+
+    // Deep validation of file signature
+    const isValidPDF = await validateFileSignature(file, "pdf");
+    if (!isValidPDF) {
+      setError("El archivo no parece ser un PDF válido (firma inválida)");
       return;
     }
 

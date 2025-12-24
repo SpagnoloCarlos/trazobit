@@ -67,3 +67,46 @@ export function createDownloadLink(blob: Blob, filename: string) {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+/**
+ * Convierte un contenido SVG (string) a un Data URL de una imagen PNG.
+ * Útil para librerías que no soportan SVG directamente.
+ */
+export async function svgToPng(svgContent: string, scale = 2): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const svgBlob = new Blob([svgContent], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      // Intentar obtener dimensiones del SVG o usar valores por defecto
+      const width = img.width || 500;
+      const height = img.height || 200;
+
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        URL.revokeObjectURL(url);
+        reject(new Error("No se pudo obtener el contexto del canvas"));
+        return;
+      }
+
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0);
+
+      const pngData = canvas.toDataURL("image/png");
+      URL.revokeObjectURL(url);
+      resolve(pngData);
+    };
+
+    img.onerror = (err) => {
+      URL.revokeObjectURL(url);
+      reject(err);
+    };
+
+    img.src = url;
+  });
+}
