@@ -18,11 +18,11 @@ export default function HomePage() {
             <FileSignature className="h-16 w-16 text-primary" />
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-4 text-balance">
-            Firma tus documentos PDF
+            Bienvenido a <span className="text-primary">Trazobit</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-            Sin registro, sin complicaciones. Sube tu PDF, agrega tu firma y
-            descarga el documento firmado en segundos.
+            La forma más sencilla de firmar tus documentos PDF. Sin registro,
+            rápido y seguro.
           </p>
         </div>
 

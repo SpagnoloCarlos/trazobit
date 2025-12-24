@@ -12,6 +12,8 @@ import { PDFProvider } from "@/contexts/pdf-context";
 import "./globals.css";
 import { Footer } from "@/components/footer";
 
+import { Header } from "@/components/header";
+
 const _geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
@@ -36,26 +38,13 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  title: "PDF Signature - Firma tus documentos fácilmente",
+  title: "Trazobit - Tu firma en digital",
   description:
     "Sube un PDF, agrega tu firma y descarga el documento firmado. Simple, rápido y sin registro.",
-  generator: "v0.app",
+  generator: "Carlos Andrés Spagnolo",
   icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
+    icon: "/icon.svg",
+    apple: "/icon.svg",
   },
 };
 
@@ -70,6 +59,7 @@ export default function RootLayout({
         className={`font-sans antialiased ${_geist.variable} ${_geistMono.variable} ${dancingScript.variable} ${greatVibes.variable} ${pacifico.variable} min-h-screen flex flex-col`}
       >
         <PDFProvider>
+          <Header />
           <div className="flex-1">{children}</div>
           <Footer />
         </PDFProvider>
