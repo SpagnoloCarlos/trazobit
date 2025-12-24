@@ -1,4 +1,4 @@
-// pdfjs-dist is imported dynamically to avoid build issues
+// pdfjs-dist se importa dinámicamente para evitar problemas de compilación
 
 export interface SignatureField {
   page: number;
@@ -13,7 +13,7 @@ export async function renderPDFPages(pdfFile: File): Promise<string[]> {
   const pdfjsLib = await import("pdfjs-dist");
 
   if (typeof window !== "undefined") {
-    // Use unpkg as a reliable CDN for the npm package
+    // Usar unpkg como un CDN confiable para el paquete npm
     pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@5.4.449/build/pdf.worker.min.mjs`;
   }
 
@@ -50,7 +50,7 @@ export function fileToBase64(file: File): Promise<string> {
     const reader = new FileReader();
     reader.onload = () => {
       const result = reader.result as string;
-      resolve(result.split(",")[1]); // Remove data:*/*;base64, prefix
+      resolve(result.split(",")[1]); // Eliminar el prefijo data:*/*;base64,
     };
     reader.onerror = reject;
     reader.readAsDataURL(file);

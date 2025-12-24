@@ -23,31 +23,31 @@ export function SignatureUpload({ onSignatureChange }: SignatureUploadProps) {
 
     if (!file) return;
 
-    // Validate file type
+    // Validar tipo de archivo
     if (!file.type.startsWith("image/")) {
       setError("Por favor selecciona una imagen");
       return;
     }
 
-    // Validate file size (2MB max)
+    // Validar tamaño de archivo (máximo 2MB)
     if (file.size > 2 * 1024 * 1024) {
       setError("La imagen es demasiado grande. Máximo 2MB");
       return;
     }
 
-    // Deep validation of file signature
+    // Validación profunda de la firma del archivo
     const isValidImage = await validateFileSignature(file, "image");
     if (!isValidImage) {
       setError("El archivo no parece ser una imagen válida o está dañado");
       return;
     }
 
-    // Process file
+    // Procesar archivo
     if (file.type === "image/svg+xml") {
       try {
         const sanitizedSvg = await sanitizeSvg(file);
 
-        // Convert SVG to PNG for backend compatibility
+        // Convertir SVG a PNG para compatibilidad con el backend
         const pngDataUrl = await svgToPng(sanitizedSvg);
 
         setPreview(pngDataUrl);

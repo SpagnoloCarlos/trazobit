@@ -7,7 +7,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-16">
-        {/* Header */}
+        {/* Encabezado */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center mb-6">
             <FileSignature className="h-16 w-16 text-primary" />
@@ -20,7 +20,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* CTA Buttons */}
+        {/* Botones de llamada a la acción (CTA) */}
         <div className="flex flex-col md:flex-row justify-center gap-4 mb-20">
           <Link href="/subir">
             <Button size="lg" className="text-lg px-8 py-6 w-full md:w-auto">
@@ -40,7 +40,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Features */}
+        {/* Características */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <Card>
             <CardHeader>
@@ -86,7 +86,7 @@ export default function HomePage() {
           </Card>
         </div>
 
-        {/* Privacy notice */}
+        {/* Aviso de privacidad */}
         <div className="text-center mt-16 text-sm text-muted-foreground max-w-2xl mx-auto">
           <p className="text-balance">
             Todos los documentos se procesan localmente en tu navegador. No almacenamos ni

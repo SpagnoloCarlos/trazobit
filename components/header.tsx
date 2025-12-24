@@ -16,7 +16,7 @@ export function Header() {
             <PenLine className="h-5 w-5" />
           </div>
 
-          {/* Wordmark SVG */}
+          {/* Marca nominativa SVG */}
           <svg
             width="110"
             height="24"

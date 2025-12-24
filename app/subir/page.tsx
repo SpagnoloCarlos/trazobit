@@ -25,7 +25,7 @@ export default function SubirPage() {
   const handleFile = async (file: File) => {
     setError(null);
 
-    // Validations
+    // Validaciones
     if (file.type !== "application/pdf") {
       setError("El archivo debe ser un PDF");
       return;
@@ -36,7 +36,7 @@ export default function SubirPage() {
       return;
     }
 
-    // Deep validation of file signature
+    // Validación profunda de la firma del archivo
     const isValidPDF = await validateFileSignature(file, "pdf");
     if (!isValidPDF) {
       setError("El archivo no parece ser un PDF válido (firma inválida)");
@@ -46,14 +46,14 @@ export default function SubirPage() {
     setLoading(true);
 
     try {
-      // Store original file
+      // Almacenar el archivo original
       setOriginalFile(file);
 
-      // Render PDF pages
+      // Renderizar páginas del PDF
       const pages = await renderPDFPages(file);
       setPageImages(pages);
 
-      // Navigate to signature creation first
+      // Navegar primero a la creación de la firma
       router.push("/firmar");
     } catch (err) {
       console.error("[v0] Error processing PDF:", err);
@@ -92,7 +92,7 @@ export default function SubirPage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
-        {/* Back button */}
+        {/* Botón de volver */}
         <Link href="/">
           <Button variant="ghost" className="mb-8">
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -134,7 +134,7 @@ export default function SubirPage() {
                       type="file"
                       accept=".pdf,application/pdf"
                       onChange={handleChange}
-                      className="sr-only" // Changed from hidden to sr-only for keyboard access
+                      className="sr-only" // Cambiado de hidden a sr-only para acceso por teclado
                       id="pdf-upload"
                       disabled={loading}
                     />

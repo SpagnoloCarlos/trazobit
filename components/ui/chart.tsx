@@ -5,7 +5,7 @@ import * as RechartsPrimitive from "recharts";
 
 import { cn } from "@/lib/utils";
 
-// Format: { THEME_NAME: CSS_SELECTOR }
+// Formato: { NOMBRE_TEMA: SELECTOR_CSS }
 const THEMES = { light: "", dark: ".dark" } as const;
 
 export type ChartConfig = {
@@ -286,7 +286,7 @@ function ChartLegendContent({
   );
 }
 
-// Helper to extract item config from a payload.
+// Ayudante para extraer la configuración del elemento de un payload.
 function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown, key: string) {
   if (typeof payload !== "object" || payload === null) {
     return undefined;

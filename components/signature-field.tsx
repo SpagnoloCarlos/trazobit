@@ -51,7 +51,7 @@ export function SignatureField({
         let newX = x + deltaX;
         let newY = y + deltaY;
 
-        // Constrain to container
+        // Restringir al contenedor
         newX = Math.max(0, Math.min(newX, containerWidth - width));
         newY = Math.max(0, Math.min(newY, containerHeight - height));
 
@@ -64,7 +64,7 @@ export function SignatureField({
         let newWidth = width + deltaX;
         let newHeight = height + deltaY;
 
-        // Minimum and maximum sizes
+        // Tamaños mínimos y máximos
         newWidth = Math.max(100, Math.min(newWidth, containerWidth - x));
         newHeight = Math.max(40, Math.min(newHeight, containerHeight - y));
 
@@ -120,12 +120,12 @@ export function SignatureField({
       }}
       onMouseDown={handleDragStart}
     >
-      {/* Drag handle */}
+      {/* Tirador para arrastrar */}
       <div className="absolute top-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <GripVertical className="h-4 w-4 text-primary" />
       </div>
 
-      {/* Content */}
+      {/* Contenido */}
       <div className="absolute inset-0 flex items-center justify-center overflow-hidden p-2 pointer-events-none">
         {signatureData ? (
           <img
@@ -139,14 +139,14 @@ export function SignatureField({
         )}
       </div>
 
-      {/* Dimensions tooltip */}
+      {/* Tooltip de dimensiones */}
       {isSelected && (
         <div className="absolute -top-8 left-0 bg-primary text-primary-foreground px-2 py-1 rounded text-xs font-medium whitespace-nowrap">
           {Math.round(width)} × {Math.round(height)} px
         </div>
       )}
 
-      {/* Remove button */}
+      {/* Botón de eliminar */}
       <Button
         variant="destructive"
         size="icon"
@@ -159,7 +159,7 @@ export function SignatureField({
         <X className="h-3 w-3" />
       </Button>
 
-      {/* Resize handle */}
+      {/* Tirador para redimensionar */}
       <div
         className="absolute bottom-0 right-0 w-4 h-4 bg-primary rounded-tl cursor-nwse-resize opacity-0 group-hover:opacity-100 transition-opacity"
         onMouseDown={handleResizeStart}

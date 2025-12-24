@@ -51,10 +51,10 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    // Clear canvas
+    // Limpiar lienzo
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Resolve font family from CSS variable if needed
+    // Obtener la familia de fuentes de la variable CSS si es necesario
     let fontFamily = font;
     if (font.startsWith("var(")) {
       const variableName = font.match(/var\(([^)]+)\)/)?.[1];
@@ -63,16 +63,16 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
       }
     }
 
-    // Set font
+    // Establecer fuente
     ctx.font = `48px ${fontFamily || "cursive"}`;
     ctx.fillStyle = color;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // Draw text
+    // Dibujar texto
     ctx.fillText(text, canvas.width / 2, canvas.height / 2);
 
-    // Export to data URL
+    // Exportar a URL de datos
     onSignatureChange(canvas.toDataURL("image/png"));
   };
 
@@ -107,7 +107,7 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
       <div className="space-y-2">
         <Label>Color de firma</Label>
         <div className="flex items-center gap-3">
-          {/* Presets */}
+          {/* Colores preestablecidos */}
           <div className="flex gap-2">
             {COLORS.map((c) => (
               <button
@@ -126,7 +126,7 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
 
           <div className="w-px h-8 bg-border mx-2" />
 
-          {/* Custom Picker */}
+          {/* Selector personalizado */}
           <div className="flex items-center gap-2">
             <Input
               type="color"
@@ -138,7 +138,7 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
         </div>
       </div>
 
-      {/* Preview */}
+      {/* Vista previa */}
       {text && (
         <div className="border-2 border-border rounded-lg bg-white p-6">
           <div className="flex items-center justify-center h-32">
@@ -147,7 +147,7 @@ export function SignatureText({ onSignatureChange }: SignatureTextProps) {
         </div>
       )}
 
-      {/* Hidden canvas for export */}
+      {/* Lienzo oculto para exportación */}
       <canvas ref={canvasRef} width={600} height={200} className="hidden" />
     </div>
   );
