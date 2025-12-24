@@ -48,21 +48,32 @@ export const metadata: Metadata = {
   },
 };
 
+import { ThemeProvider } from "@/components/theme-provider";
+
+// ... other imports
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <body
         className={`font-sans antialiased ${_geist.variable} ${_geistMono.variable} ${dancingScript.variable} ${greatVibes.variable} ${pacifico.variable} min-h-screen flex flex-col`}
       >
-        <PDFProvider>
-          <Header />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </PDFProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <PDFProvider>
+            <Header />
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </PDFProvider>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
