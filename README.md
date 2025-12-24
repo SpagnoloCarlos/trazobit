@@ -1,129 +1,103 @@
-# PDF Signature SaaS
+# Trazobit
 
-Un SaaS simple para firmar documentos PDF directamente en el navegador. Sin registro, sin base de datos, completamente privado.
+**Trazobit** es una aplicación web moderna para firmar documentos PDF directamente en tu navegador. Combina la precisión del trazo ("Trazo") con la tecnología digital ("Bit").
 
-## Características
+## 🚀 Características Principales
 
-- Subir documentos PDF (máximo 10MB)
-- Colocar campos de firma arrastrables y redimensionables
-- Tres métodos de firma:
-  - Dibujar con canvas
-  - Subir imagen de firma
-  - Generar firma desde texto
-- Generar PDF firmado usando pdf-lib
-- Descargar documento firmado
-- Almacenamiento temporal en IndexedDB del navegador
+- **100% Privado**: Todo el procesamiento se realiza localmente en tu navegador. Tus documentos nunca se guardan en nuestros servidores.
+- **Interfaz Moderna**: Diseño vibrante con soporte completo para **Modo Oscuro** (Dark Mode).
+- **Firma Multiformato**:
+  - ✒️ **Dibujar**: Dibuja tu firma con precisión usando el canvas.
+  - ⌨️ **Texto**: Genera firmas elegantes con fuentes manuscritas (Dancing Script, Great Vibes, Pacifico).
+  - 🖼️ **Imagen**: Sube una foto de tu firma física.
+- **Gestión Intuitiva**: Arrastra y suelta campos de firma, redimensiónalos y colócalos exactamente donde los necesitas.
+- **Historial Local**: Accede a tus documentos firmados recientemente gracias al almacenamiento en IndexedDB.
 
-## Tecnologías
+## 🛠️ Tecnologías
 
-- **Frontend**: Next.js 16, TypeScript, TailwindCSS v4, Shadcn UI
-- **Backend**: Next.js API Routes, pdf-lib
-- **Renderizado PDF**: PDF.js
-- **Almacenamiento**: IndexedDB (idb)
+Este proyecto está construido con un stack moderno y robusto:
 
-## Instalación
+- **Frontend**: [Next.js 16](https://nextjs.org/) (App Directory)
+- **Lenguaje**: [TypeScript](https://www.typescriptlang.org/)
+- **Estilos**: [TailwindCSS v4](https://tailwindcss.com/)
+- **UI Components**: [Shadcn UI](https://ui.shadcn.com/) + [Lucide React](https://lucide.dev/)
+- **Temas**: `next-themes` para gestión de modo claro/oscuro.
+- **Procesamiento PDF**:
+  - `pdf-lib`: Manipulación y generación de PDFs.
+  - `pdfjs-dist`: Renderizado de PDFs en el cliente.
+- **Fuentes**: `next/font` optimizado con Google Fonts.
 
-1. Clona el repositorio o descarga el ZIP
-2. Instala las dependencias:
+## 📦 Instalación y Uso Local
 
-\`\`\`bash
-npm install
-\`\`\`
+1.  **Clonar el repositorio**:
 
-3. Ejecuta el servidor de desarrollo:
+    ```bash
+    git clone https://github.com/tu-usuario/trazobit.git
+    cd trazobit
+    ```
 
-\`\`\`bash
-npm run dev
-\`\`\`
+2.  **Instalar dependencias**:
 
-4. Abre [http://localhost:3000](http://localhost:3000) en tu navegador
+    ```bash
+    npm install
+    # o
+    pnpm install
+    ```
 
-## Estructura del proyecto
+3.  **Iniciar servidor de desarrollo**:
 
-\`\`\`
+    ```bash
+    npm run dev
+    # o
+    pnpm dev
+    ```
+
+4.  Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
+
+## 📂 Estructura del Proyecto
+
+```
 ├── app/
-│   ├── page.tsx              # Página de inicio
-│   ├── subir/page.tsx        # Subir PDF
-│   ├── editor/page.tsx       # Colocar campos de firma
-│   ├── firmar/page.tsx       # Capturar firma
-│   ├── resultado/page.tsx    # Ver y descargar PDF firmado
-│   ├── historial/page.tsx    # Ver PDFs guardados
-│   └── api/
-│       └── procesar/route.ts # API para generar PDF firmado
+│   ├── layout.tsx            # Layout principal con Header/Footer
+│   ├── page.tsx              # Landing page
+│   ├── subir/                # Carga de archivos
+│   ├── editor/               # Editor visual de PDF
+│   ├── firmar/               # Creación de firmas
+│   └── resultado/            # Descarga final
 ├── components/
-│   ├── signature-field.tsx   # Campo de firma arrastrable
-│   ├── signature-canvas.tsx  # Canvas para dibujar firma
-│   ├── signature-upload.tsx  # Subir imagen de firma
-│   └── signature-text.tsx    # Generar firma desde texto
-├── contexts/
-│   └── pdf-context.tsx       # Estado global de la sesión
+│   ├── header.tsx            # Barra de navegación con Toggle de Tema
+│   ├── footer.tsx            # Pie de página con créditos
+│   ├── mode-toggle.tsx       # Switch Claro/Oscuro
+│   └── signature-*.tsx       # Componentes de firma
 ├── lib/
-│   ├── pdf-utils.ts          # Utilidades para PDFs
-│   └── pdf-storage.ts        # Funciones de IndexedDB
-└── types/
-    └── pdf.ts                # Tipos TypeScript
-\`\`\`
+│   ├── pdf-utils.ts          # Lógica de manipulación PDF
+│   └── pdf-storage.ts        # Persistencia en IndexedDB
+└── public/
+    └── icon.svg              # Logo Trazobit
+```
 
-## Flujo de usuario
+## 🔒 Privacidad y Seguridad
 
-1. Usuario sube un PDF en `/subir`
-2. PDF se renderiza en `/editor` donde puede colocar campos de firma
-3. Usuario captura su firma en `/firmar` (dibujada, imagen o texto)
-4. Sistema envía datos a `/api/procesar` que genera el PDF firmado
-5. Usuario descarga el PDF en `/resultado`
-6. PDF se guarda en IndexedDB para re-descarga
+Trazobit está diseñado con la privacidad como prioridad:
 
-## API
+- No hay base de datos de usuarios.
+- Los archivos PDF nunca salen de tu dispositivo para almacenamiento permanente.
+- El procesamiento de firma se realiza mediante llamadas API stateless o directamente en el cliente.
 
-### POST /api/procesar
+## 🤝 Contribuciones
 
-Genera un PDF firmado insertando las firmas en las coordenadas especificadas.
+¡Las contribuciones son bienvenidas! Si tienes ideas para mejorar Trazobit, por favor:
 
-**Request Body:**
+1.  Abre un **Issue** para discutir lo que te gustaría cambiar.
+2.  Haz un **Fork** del repositorio.
+3.  Crea una **Pull Request** con tus mejoras.
 
-\`\`\`json
-{
-  "pdfBase64": "base64_encoded_pdf",
-  "signatures": [
-    {
-      "page": 0,
-      "x": 120,
-      "y": 340,
-      "width": 200,
-      "height": 80,
-      "imageBase64": "base64_encoded_signature_image"
-    }
-  ]
-}
-\`\`\`
+Cualquier feedback es apreciado para hacer de esta herramienta algo mejor para todos.
 
-**Response:**
+## 👤 Créditos
 
-\`\`\`json
-{
-  "success": true,
-  "pdfBase64": "base64_encoded_signed_pdf"
-}
-\`\`\`
+Desarrollado por [Carlos Andrés Spagnolo](https://carlos-spagnolo.vercel.app/).
 
-## Seguridad y Validaciones
+## 📄 Licencia
 
-- Máximo tamaño de PDF: 10MB
-- Solo archivos PDF permitidos
-- Máximo tamaño de imagen de firma: 2MB
-- Validación de coordenadas dentro de los límites de la página
-- Todo el procesamiento se realiza en el navegador (excepto generación final)
-- No hay almacenamiento en servidor
-
-## Deploy en Vercel
-
-1. Sube el proyecto a GitHub
-2. Importa el repositorio en Vercel
-3. Vercel detectará automáticamente Next.js
-4. Deploy
-
-No se requieren variables de entorno ni configuraciones adicionales.
-
-## Licencia
-
-MIT
+Este proyecto está bajo la Licencia MIT.
